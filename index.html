@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BrickSpace | Real Estate Marketplace</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🏠</span>
+      <span class="brand-text">BrickSpace</span>
+    </div>
+
+    <nav class="nav-links">
+      <button class="nav-btn" data-nav="home">Home</button>
+      <button class="nav-btn" data-nav="listings">Browse</button>
+      <button class="nav-btn" data-nav="dashboard">Dashboard</button>
+    </nav>
+
+    <div class="auth-section">
+      <span id="welcomeText" class="welcome-text"></span>
+      <button id="loginBtn" class="primary-btn">Login / Sign up</button>
+      <button id="logoutBtn" class="secondary-btn hidden">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME VIEW -->
+    <section id="homeView" class="view">
+      <div class="hero">
+        <h1>Find your next home or tenant on BrickSpace</h1>
+        <p>Buy, sell, or rent properties across India with a simple, clean interface.</p>
+
+        <form id="quickSearchForm" class="search-bar">
+          <input type="text" id="quickSearchQuery" placeholder="Search by location, title…" />
+          <select id="quickSearchType">
+            <option value="">Any</option>
+            <option value="rent">For Rent</option>
+            <option value="sale">For Sale</option>
+          </select>
+          <button type="submit" class="primary-btn">Search</button>
+        </form>
+
+        <div class="hero-actions">
+          <div>
+            <h3>For Buyers / Tenants</h3>
+            <p>Browse thousands of properties, filter by city, budget, and more.</p>
+          </div>
+          <div>
+            <h3>For Sellers / Owners</h3>
+            <p>List your property in minutes and get direct leads from interested buyers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTINGS VIEW -->
+    <section id="listingsView" class="view hidden">
+      <h2>Browse Properties</h2>
+
+      <form id="filterForm" class="filters">
+        <input type="text" id="filterQuery" placeholder="Search…" />
+        <input type="text" id="filterCity" placeholder="City" />
+        <select id="filterType">
+          <option value="">Any Type</option>
+          <option value="rent">For Rent</option>
+          <option value="sale">For Sale</option>
+        </select>
+        <input type="number" id="filterMinPrice" placeholder="Min price" />
+        <input type="number" id="filterMaxPrice" placeholder="Max price" />
+        <button type="submit" class="secondary-btn">Apply</button>
+        <button type="button" id="resetFiltersBtn" class="link-btn">Reset</button>
+      </form>
+
+      <div id="listingsContainer" class="cards-grid"></div>
+      <p id="noListingsText" class="muted-text hidden">No listings match your filters.</p>
+    </section>
+
+    <!-- DASHBOARD VIEW -->
+    <section id="dashboardView" class="view hidden">
+      <h2>Dashboard</h2>
+      <div id="dashboardContent" class="dashboard-content">
+        <!-- Filled dynamically based on role -->
+      </div>
+    </section>
+  </main>
+
+  <!-- LOGIN MODAL -->
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-content">
+      <h2>Login / Sign up</h2>
+      <form id="loginForm" class="login-form">
+        <label>
+          Name
+          <input type="text" id="loginName" required />
+        </label>
+
+        <label>
+          Email
+          <input type="email" id="loginEmail" required />
+        </label>
+
+        <fieldset class="role-fieldset">
+          <legend>Choose your role</legend>
+          <label>
+            <input type="radio" name="role" value="buyer" checked />
+            Buyer / Tenant
+          </label>
+          <label>
+            <input type="radio" name="role" value="seller" />
+            Seller / Owner
+          </label>
+        </fieldset>
+
+        <div class="modal-actions">
+          <button type="submit" class="primary-btn">Continue</button>
+          <button type="button" class="secondary-btn" data-close-modal>Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONTACT MODAL -->
+  <div id="contactModal" class="modal hidden">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-content">
+      <h2>Contact Seller</h2>
+      <div id="contactDetails"></div>
+      <button type="button" class="secondary-btn" data-close-modal>Close</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>BrickSpace &copy; <span id="yearSpan"></span> · Demo MagicBricks-style clone for GitHub Pages</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
